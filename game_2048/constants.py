@@ -20,6 +20,10 @@ class Constants:
     
     # UI Look and Feel
     FONT: str = "Verdana"
+    CELL_WIDTH: int = 100
+    CELL_HEIGHT: int = 100
+    CELL_PADDING: int = 10
+    WINDOW_SIZE: str = "500x500"
     
     # General UI Colors (Hex codes)
     COLORS: dict = {

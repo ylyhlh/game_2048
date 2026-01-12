@@ -73,7 +73,7 @@ class GameUI:
         # Root window setup
         self.root: tk.Tk = tk.Tk()
         self.root.title("2048 - Python Edition")
-        self.root.geometry("400x620")
+        self.root.geometry(Constants.WINDOW_SIZE)
         self.root.configure(bg=Constants.COLORS["WINDOW_BG"])
         self.root.resizable(False, False)
 
