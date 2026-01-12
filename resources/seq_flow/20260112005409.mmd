@@ -1,0 +1,35 @@
+
+sequenceDiagram
+    participant M as Main
+    participant UI as GameUI
+    participant L as GameLogic
+    participant SM as ScoreManager
+
+    M->>L: __init__()
+    M->>SM: get_best_score()
+    SM-->>M: return best_score
+    M->>UI: __init__(logic, best_score)
+    UI->>UI: init_gui()
+    UI->>L: start_game()
+    L->>L: add_new_tile() x2
+    UI->>UI: update_grid()
+
+    Note over UI, L: User presses 'Left Arrow'
+    UI->>UI: handle_keypress(event)
+    UI->>L: move('left')
+    L->>L: compress()
+    L->>L: merge()
+    L->>L: compress()
+    L-->>UI: return moved (bool)
+    
+    alt if moved is True
+        UI->>L: add_new_tile()
+        UI->>L: can_move()
+        L-->>UI: return can_move_status
+        UI->>UI: update_grid()
+        UI->>SM: save_best_score(score)
+    end
+
+    alt if can_move_status is False
+        UI->>UI: show_game_over()
+    end
